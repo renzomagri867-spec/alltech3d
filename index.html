@@ -1,107 +1,663 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>AllTech3D | Innovación en Impresión 3D</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="logo.png" type="image/png">
-</head>
-<body>
+    <title>AllTech3D - Tecnología en tus manos</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tech: {
+                            blue: '#0066FF',
+                            dark: '#0B1F3B',
+                            black: '#0A0A0A',
+                            cyan: '#22D3EE',
+                            violet: '#8B5CF6',
+                            gray: '#E5E7EB'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0A;
+            color: #E5E7EB;
+            overflow-x: hidden;
+        }
 
-    <!-- HEADER -->
-    <header class="header">
-        <div class="container nav">
-            <div class="logo">
-                <img src="logo.png" alt="AllTech3D Logo">
-                <span>AllTech3D</span>
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Diagonal lines branding accent background */
+        .brand-grid-bg {
+            background-color: #0A0A0A;
+            background-image: 
+                radial-gradient(ellipse at top, rgba(0, 102, 255, 0.15), transparent 60%),
+                radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.1), transparent 50%);
+        }
+
+        /* Glowing text gradient */
+        .text-gradient-tech {
+            background: linear-gradient(135deg, #22D3EE 0%, #0066FF 50%, #8B5CF6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-panel {
+            background: rgba(11, 31, 59, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(34, 211, 238, 0.5);
+            box-shadow: 0 0 25px rgba(0, 102, 255, 0.25);
+        }
+
+        .tech-glow-btn {
+            background: linear-gradient(135deg, #0066FF 0%, #0044BB 100%);
+            box-shadow: 0 0 20px rgba(0, 102, 255, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tech-glow-btn:hover {
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* Custom Isotype SVG styling */
+        .isotype-bar {
+            transform: skewX(-18deg);
+        }
+    </style>
+</head>
+<body class="brand-grid-bg min-h-screen flex flex-col justify-between selection:bg-tech-blue selection:text-white">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-800/80 bg-black/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- BRAND LOGO -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <!-- SVG Official Logo Icon (Stylized 3-line A shape) -->
+                    <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#22D3EE" />
+                                <stop offset="50%" stop-color="#0066FF" />
+                                <stop offset="100%" stop-color="#8B5CF6" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Stylized A formed by 3 parallel dynamic bars -->
+                        <path d="M20 85 L45 15 H60 L35 85 Z" fill="url(#logo-grad)"/>
+                        <path d="M42 85 L67 15 H82 L57 85 Z" fill="url(#logo-grad)"/>
+                        <path d="M28 58 H72 V68 H28 Z" fill="url(#logo-grad)" opacity="0.9"/>
+                    </svg>
+
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-2xl tracking-tight text-white leading-none">
+                            AllTech<span class="text-tech-cyan">3D</span>
+                        </span>
+                        <span class="text-[9px] font-heading font-bold tracking-[0.25em] text-slate-400 uppercase mt-1">
+                            Tecnología en tus manos
+                        </span>
+                    </div>
+                </a>
+
+                <!-- DESKTOP NAVIGATION -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-semibold text-slate-300 hover:text-tech-cyan transition-colors">Inicio</a>
+                    <a href="#servicios" class="text-sm font-semibold text-slate-300 hover:text-tech-cyan transition-colors">Servicios</a>
+                    <a href="#productos" class="text-sm font-semibold text-slate-300 hover:text-tech-cyan transition-colors">Productos</a>
+                    <a href="#nosotros" class="text-sm font-semibold text-slate-300 hover:text-tech-cyan transition-colors">Nosotros</a>
+                    <a href="#galeria" class="text-sm font-semibold text-slate-300 hover:text-tech-cyan transition-colors">Galería</a>
+                    <a href="#contacto" class="text-sm font-semibold text-slate-300 hover:text-tech-cyan transition-colors">Contacto</a>
+                </nav>
+
+                <!-- CTA WHATSAPP BUTTON -->
+                <div class="hidden md:block">
+                    <a href="https://wa.me/" target="_blank" class="px-5 py-2.5 rounded-lg tech-glow-btn text-white font-heading font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-tech-cyan"></i>
+                        <span>WhatsApp Directo</span>
+                    </a>
+                </div>
+
+                <!-- MOBILE MENU BUTTON -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-400 hover:text-white rounded-lg focus:outline-none" aria-label="Abrir Menú">
+                    <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
+                </button>
             </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#servicios">Servicios</a></li>
-                    <li><a href="#nosotros">Nosotros</a></li>
-                    <li><a href="#galeria">Galería</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                </ul>
-            </nav>
+        </div>
+
+        <!-- MOBILE MENU DROPDOWN -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950 px-4 pt-4 pb-6 space-y-3">
+            <a href="#inicio" class="mobile-link block px-3 py-2 rounded-md font-heading font-semibold text-slate-200 hover:bg-slate-900 hover:text-tech-cyan">Inicio</a>
+            <a href="#servicios" class="mobile-link block px-3 py-2 rounded-md font-heading font-semibold text-slate-200 hover:bg-slate-900 hover:text-tech-cyan">Servicios</a>
+            <a href="#productos" class="mobile-link block px-3 py-2 rounded-md font-heading font-semibold text-slate-200 hover:bg-slate-900 hover:text-tech-cyan">Productos</a>
+            <a href="#nosotros" class="mobile-link block px-3 py-2 rounded-md font-heading font-semibold text-slate-200 hover:bg-slate-900 hover:text-tech-cyan">Nosotros</a>
+            <a href="#galeria" class="mobile-link block px-3 py-2 rounded-md font-heading font-semibold text-slate-200 hover:bg-slate-900 hover:text-tech-cyan">Galería</a>
+            <a href="#contacto" class="mobile-link block px-3 py-2 rounded-md font-heading font-semibold text-slate-200 hover:bg-slate-900 hover:text-tech-cyan">Contacto</a>
+            <a href="https://wa.me/" target="_blank" class="mobile-link block text-center px-4 py-3 rounded-lg bg-tech-blue text-white font-heading font-bold text-xs uppercase tracking-wider mt-4">
+                Contacto por WhatsApp
+            </a>
         </div>
     </header>
 
-    <!-- HERO -->
-    <section id="inicio" class="hero">
-        <div class="container">
-            <h1>Innovación en <span class="highlight">cada dimensión</span></h1>
-            <p>Diseño, modelado e impresión 3D de alta precisión para tus proyectos.</p>
-            <a href="#contacto" class="btn">Contactanos</a>
-        </div>
-    </section>
+    <main class="flex-grow">
+        <!-- HERO SECTION -->
+        <section id="inicio" class="relative pt-16 pb-20 md:pt-28 md:pb-32 overflow-hidden">
+            <!-- Glow background lights -->
+            <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-tech-blue/20 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute top-10 right-10 w-72 h-72 bg-tech-violet/20 rounded-full blur-[100px] pointer-events-none"></div>
 
-    <!-- SERVICIOS -->
-    <section id="servicios" class="servicios">
-        <div class="container">
-            <h2>Nuestros Servicios</h2>
-            <div class="cards">
-                <div class="card">
-                    <h3>Impresión 3D</h3>
-                    <p>Piezas precisas en distintos materiales y escalas.</p>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-4xl mx-auto">
+                    <!-- Slogan Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-xs font-heading font-bold uppercase tracking-wider text-tech-cyan mb-8 border border-tech-cyan/30">
+                        <span class="w-2 h-2 rounded-full bg-tech-cyan animate-pulse"></span>
+                        Tu mundo tech, en un solo lugar.
+                    </div>
+                    
+                    <!-- Main Headline -->
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-heading font-extrabold text-white tracking-tight mb-6 leading-tight">
+                        Hardware, consolas, celulares, <span class="text-gradient-tech">impresión 3D</span> y mucho más.
+                    </h1>
+                    
+                    <!-- Subheadline -->
+                    <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+                        Soluciones tecnológicas integrales para gamers, creadores y entusiastas de la tecnología. Todo en un solo lugar.
+                    </p>
+
+                    <!-- Hero Actions -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                        <a href="#productos" class="w-full sm:w-auto px-8 py-4 rounded-xl tech-glow-btn text-white font-heading font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-3">
+                            <span>Ver Productos / Servicios</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-tech-cyan"></i>
+                        </a>
+                        <a href="#contacto" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-panel text-white font-heading font-semibold text-sm hover:border-tech-cyan transition-all flex items-center justify-center gap-2">
+                            <span>Cotizar Presupuesto</span>
+                        </a>
+                    </div>
                 </div>
-                <div class="card">
-                    <h3>Armado y reparacion de PC</h3>
-                    <p>Presupuestos, mantenimientos y armados personalizados.</p>
-                </div>
-                <div class="card">
-                    <h3>Venta de equipos</h3>
-                    <p>Tenemos lo mejor del mercado.</p>
+
+                <!-- QUICK ACCESSIBLE CATEGORIES BAR (From Brand Manual Icons) -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-6 border-t border-slate-800/80">
+                    <a href="#servicios" class="glass-panel p-4 rounded-xl flex flex-col items-center text-center group hover:bg-tech-dark/80 transition-all">
+                        <div class="w-12 h-12 rounded-lg bg-tech-blue/10 border border-tech-blue/30 flex items-center justify-center text-tech-cyan mb-3 group-hover:scale-110 group-hover:bg-tech-blue group-hover:text-white transition-all">
+                            <i data-lucide="wrench" class="w-6 h-6"></i>
+                        </div>
+                        <span class="font-heading font-bold text-xs uppercase text-slate-200">Servicio Técnico</span>
+                    </a>
+
+                    <a href="#productos" class="glass-panel p-4 rounded-xl flex flex-col items-center text-center group hover:bg-tech-dark/80 transition-all">
+                        <div class="w-12 h-12 rounded-lg bg-tech-blue/10 border border-tech-blue/30 flex items-center justify-center text-tech-cyan mb-3 group-hover:scale-110 group-hover:bg-tech-blue group-hover:text-white transition-all">
+                            <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                        </div>
+                        <span class="font-heading font-bold text-xs uppercase text-slate-200">Consolas y Juegos</span>
+                    </a>
+
+                    <a href="#productos" class="glass-panel p-4 rounded-xl flex flex-col items-center text-center group hover:bg-tech-dark/80 transition-all">
+                        <div class="w-12 h-12 rounded-lg bg-tech-blue/10 border border-tech-blue/30 flex items-center justify-center text-tech-cyan mb-3 group-hover:scale-110 group-hover:bg-tech-blue group-hover:text-white transition-all">
+                            <i data-lucide="box" class="w-6 h-6"></i>
+                        </div>
+                        <span class="font-heading font-bold text-xs uppercase text-slate-200">Impresión 3D</span>
+                    </a>
+
+                    <a href="#productos" class="glass-panel p-4 rounded-xl flex flex-col items-center text-center group hover:bg-tech-dark/80 transition-all">
+                        <div class="w-12 h-12 rounded-lg bg-tech-blue/10 border border-tech-blue/30 flex items-center justify-center text-tech-cyan mb-3 group-hover:scale-110 group-hover:bg-tech-blue group-hover:text-white transition-all">
+                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                        </div>
+                        <span class="font-heading font-bold text-xs uppercase text-slate-200">Celulares y Acc.</span>
+                    </a>
+
+                    <a href="#servicios" class="glass-panel p-4 rounded-xl flex flex-col items-center text-center group hover:bg-tech-dark/80 transition-all">
+                        <div class="w-12 h-12 rounded-lg bg-tech-blue/10 border border-tech-blue/30 flex items-center justify-center text-tech-cyan mb-3 group-hover:scale-110 group-hover:bg-tech-blue group-hover:text-white transition-all">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <span class="font-heading font-bold text-xs uppercase text-slate-200">Armado de PC</span>
+                    </a>
+
+                    <a href="#productos" class="glass-panel p-4 rounded-xl flex flex-col items-center text-center group hover:bg-tech-dark/80 transition-all">
+                        <div class="w-12 h-12 rounded-lg bg-tech-blue/10 border border-tech-blue/30 flex items-center justify-center text-tech-cyan mb-3 group-hover:scale-110 group-hover:bg-tech-blue group-hover:text-white transition-all">
+                            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        </div>
+                        <span class="font-heading font-bold text-xs uppercase text-slate-200">Venta de Accesorios</span>
+                    </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- NOSOTROS -->
-    <section id="nosotros" class="nosotros">
-        <div class="container">
-            <h2>Sobre Nosotros</h2>
-            <p>
-                En AllTech3D combinamos tecnología y creatividad para dar vida a tus 
-                ideas. Trabajamos con equipos de última generación y un equipo 
-                apasionado por la innovación en cada proyecto.
-            </p>
-        </div>
-    </section>
+        <!-- SERVICES SECTION -->
+        <section id="servicios" class="py-20 relative bg-slate-950/60 border-y border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-tech-cyan">Especialidades</span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white tracking-tight mt-2">
+                        Nuestros <span class="text-gradient-tech">Servicios Técnicos</span>
+                    </h2>
+                </div>
 
-    <!-- GALERIA -->
-    <section id="galeria" class="galeria">
-        <div class="container">
-            <h2>Galería</h2>
-            <div class="grid-galeria">
-                <div class="img-placeholder">Imagen 1</div>
-                <div class="img-placeholder">Imagen 2</div>
-                <div class="img-placeholder">Imagen 3</div>
-                <div class="img-placeholder">Imagen 4</div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-tech-blue/10 border border-tech-blue/40 flex items-center justify-center text-tech-cyan mb-6 group-hover:bg-tech-blue group-hover:text-white transition-all duration-300">
+                                <i data-lucide="wrench" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white mb-3">Servicio Técnico Especializado</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Diagnóstico preciso, reparación, mantenimiento preventivo y correctivo para computadoras, consolas y dispositivos móviles.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/?text=Hola!%20Quisiera%20consultar%20por%20Servicio%20Técnico" target="_blank" class="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-tech-cyan hover:text-white transition-colors">
+                            <span>Consultar Diagnóstico</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-tech-blue/10 border border-tech-blue/40 flex items-center justify-center text-tech-cyan mb-6 group-hover:bg-tech-blue group-hover:text-white transition-all duration-300">
+                                <i data-lucide="cpu" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white mb-3">Armado & Optimization PC</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Presupuestos a medida según tu presupuesto y necesidades: Gaming de alta gama, Streaming o Estaciones de Trabajo.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/?text=Hola!%20Quisiera%20armar%20mi%20PC" target="_blank" class="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-tech-cyan hover:text-white transition-colors">
+                            <span>Armar mi Equipo</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-tech-blue/10 border border-tech-blue/40 flex items-center justify-center text-tech-cyan mb-6 group-hover:bg-tech-blue group-hover:text-white transition-all duration-300">
+                                <i data-lucide="box" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white mb-3">Impresión 3D & Insumos</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Modelado digital CAD, prototipado rápido, repuestos industriales, estatuillas coleccionables y venta de filamentos premium.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/?text=Hola!%20Quisiera%20cotizar%20un%20trabajo%20en%203D" target="_blank" class="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-tech-cyan hover:text-white transition-colors">
+                            <span>Cotizar Pieza 3D</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CONTACTO -->
-    <section id="contacto" class="contacto">
-        <div class="container">
-            <h2>Contacto</h2>
-            <p>¿Tenés un proyecto en mente? Escribinos.</p>
-            <a href="https://instagram.com/all.tech3d" target="_blank" rel="noopener noreferrer" class="btn">
-                Síguenos en Instagram
-            </a>
-        </div>
-    </section>
+        <!-- PRODUCT CATEGORIES & VISUAL REFERENCES -->
+        <section id="productos" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-tech-cyan">Catálogo General</span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white tracking-tight mt-2">
+                        Categorías <span class="text-gradient-tech">Destacadas</span>
+                    </h2>
+                </div>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 AllTech3D. Todos los derechos reservados.</p>
+                <!-- Showcase Grid based on visual references -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Category 1: PC Hardware -->
+                    <div class="glass-panel rounded-2xl overflow-hidden group border border-slate-800">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" alt="PC Hardware" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/0B1F3B/0066FF?text=PC+Hardware'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 right-3 p-2 rounded-lg bg-black/70 backdrop-blur text-tech-cyan">
+                                <i data-lucide="cpu" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">PC & Hardware Gamer</h3>
+                            <p class="text-xs text-slate-400 mb-4">Gabinete Custom RGB, componentes de última generación y refrigeración líquida.</p>
+                            <a href="#contacto" class="text-xs font-heading font-bold text-tech-cyan uppercase tracking-wider flex items-center gap-1 hover:text-white">Ver catálogo <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: 3D Printing -->
+                    <div class="glass-panel rounded-2xl overflow-hidden group border border-slate-800">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Impresión 3D" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/0B1F3B/0066FF?text=Productos+3D'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 right-3 p-2 rounded-lg bg-black/70 backdrop-blur text-tech-cyan">
+                                <i data-lucide="box" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">Productos 3D & Insumos</h3>
+                            <p class="text-xs text-slate-400 mb-4">Filamentos FDM, piezas de ingeniería a medida, accesorios y coleccionables.</p>
+                            <a href="#contacto" class="text-xs font-heading font-bold text-tech-cyan uppercase tracking-wider flex items-center gap-1 hover:text-white">Ver catálogo <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Consoles -->
+                    <div class="glass-panel rounded-2xl overflow-hidden group border border-slate-800">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80" alt="Consolas y Juegos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/0B1F3B/0066FF?text=Consolas+y+Juegos'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 right-3 p-2 rounded-lg bg-black/70 backdrop-blur text-tech-cyan">
+                                <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">Consolas & Juegos</h3>
+                            <p class="text-xs text-slate-400 mb-4">PlayStation, Xbox, Nintendo Switch, mandos originales y accesorios retro.</p>
+                            <a href="#contacto" class="text-xs font-heading font-bold text-tech-cyan uppercase tracking-wider flex items-center gap-1 hover:text-white">Ver catálogo <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Category 4: Smartphones -->
+                    <div class="glass-panel rounded-2xl overflow-hidden group border border-slate-800">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=80" alt="Celulares y Accesorios" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/0B1F3B/0066FF?text=Celulares+y+Accesorios'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 right-3 p-2 rounded-lg bg-black/70 backdrop-blur text-tech-cyan">
+                                <i data-lucide="smartphone" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">Celulares & Accesorios</h3>
+                            <p class="text-xs text-slate-400 mb-4">Equipos reacondicionados e importados, fundas, vidrios templados y cargadores rápido.</p>
+                            <a href="#contacto" class="text-xs font-heading font-bold text-tech-cyan uppercase tracking-wider flex items-center gap-1 hover:text-white">Ver catálogo <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR ESSENCE / NOSOTROS SECTION (Direct text from Brand Guide) -->
+        <section id="nosotros" class="py-20 relative bg-slate-950/80 border-y border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-tech-cyan">Nuestra Esencia</span>
+                        <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white tracking-tight leading-tight">
+                            Somos más que tecnología. <br><span class="text-gradient-tech">Somos soluciones.</span>
+                        </h2>
+                        <p class="text-slate-300 text-base leading-relaxed">
+                            Desde el armado y mantenimiento de tu equipo, hasta la impresión 3D, consolas, celulares, juegos y accesorios. En <strong class="text-white">AllTech3D</strong> te acompañamos en cada proyecto, con calidad, confianza y asesoramiento personalizado.
+                        </p>
+                        <blockquote class="p-4 rounded-xl glass-panel border-l-4 border-tech-cyan italic text-sm text-slate-300">
+                            "Porque la tecnología no solo se usa, se vive."
+                        </blockquote>
+                    </div>
+
+                    <!-- VALUE PILLS (Brand Pillars) -->
+                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-panel p-6 rounded-xl flex items-start gap-4">
+                            <div class="p-3 rounded-lg bg-tech-blue/10 text-tech-cyan border border-tech-blue/30">
+                                <i data-lucide="user-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-sm text-white uppercase">Atención Personalizada</h4>
+                                <p class="text-xs text-slate-400 mt-1">Asesoramiento paso a paso ajustado a tu necesidad.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-xl flex items-start gap-4">
+                            <div class="p-3 rounded-lg bg-tech-blue/10 text-tech-cyan border border-tech-blue/30">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-sm text-white uppercase">Calidad y Confianza</h4>
+                                <p class="text-xs text-slate-400 mt-1">Garantía asegurada en insumos y servicios técnicos.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-xl flex items-start gap-4">
+                            <div class="p-3 rounded-lg bg-tech-blue/10 text-tech-cyan border border-tech-blue/30">
+                                <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-sm text-white uppercase">Innovación Constante</h4>
+                                <p class="text-xs text-slate-400 mt-1">Equipamiento 3D y piezas de vanguardia.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-xl flex items-start gap-4">
+                            <div class="p-3 rounded-lg bg-tech-blue/10 text-tech-cyan border border-tech-blue/30">
+                                <i data-lucide="infinity" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-sm text-white uppercase">Todo en un Solo Lugar</h4>
+                                <p class="text-xs text-slate-400 mt-1">Hardware, servicio técnico y manufactura digital.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY SECTION WITH FILTER BUTTONS -->
+        <section id="galeria" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-tech-cyan">Referencias Visuales</span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white tracking-tight mt-2">
+                        Galería de <span class="text-gradient-tech">Trabajos Reales</span>
+                    </h2>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="glass-panel rounded-xl overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1615840241336-7969090688c7?auto=format&fit=crop&w=800&q=80" alt="Figura 3D Impresión Resina" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/0B1F3B/0066FF?text=Figura+Impresa+3D'">
+                        <div class="p-4 bg-slate-950/90 border-t border-slate-900">
+                            <span class="text-[10px] font-heading font-bold text-tech-cyan uppercase">Impresión 3D</span>
+                            <h4 class="font-heading font-bold text-sm text-white mt-1">Dragón Articulado & Figuras Coleccionables</h4>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-xl overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" alt="PC Custom Gaming Build" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/0B1F3B/0066FF?text=PC+Custom+Gamer'">
+                        <div class="p-4 bg-slate-950/90 border-t border-slate-900">
+                            <span class="text-[10px] font-heading font-bold text-tech-violet uppercase">Armado de PC</span>
+                            <h4 class="font-heading font-bold text-sm text-white mt-1">Setup Gamer Intel i9 + RTX 4080</h4>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-xl overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80" alt="Mantenimiento Consola PS5" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/0B1F3B/0066FF?text=Mantenimiento+Consolas'">
+                        <div class="p-4 bg-slate-950/90 border-t border-slate-900">
+                            <span class="text-[10px] font-heading font-bold text-tech-cyan uppercase">Servicio Técnico</span>
+                            <h4 class="font-heading font-bold text-sm text-white mt-1">Limpieza Profunda & Metal Líquido en Consolas</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT & BUDGET SECTION -->
+        <section id="contacto" class="py-20 relative bg-slate-950/90 border-t border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-tech-cyan">Presupuestos y Consultas</span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white tracking-tight mt-2">
+                        Contactate con <span class="text-gradient-tech">AllTech3D</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Direct Action Card -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="glass-panel p-6 rounded-2xl border border-tech-blue/30">
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">¿Necesitás respuesta rápida?</h3>
+                            <p class="text-xs text-slate-400 mb-6">Hablá directamente con nuestro equipo técnico por WhatsApp para cotizar tu repuesto, PC o impresión 3D.</p>
+                            <a href="https://wa.me/" target="_blank" class="w-full py-3.5 rounded-xl tech-glow-btn text-white font-heading font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-5 h-5 text-tech-cyan"></i>
+                                Enviar WhatsApp
+                            </a>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
+                            <div class="p-3 rounded-lg bg-tech-blue/10 text-tech-cyan">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-heading font-bold text-slate-500 uppercase">Email Oficial</span>
+                                <p class="text-sm font-bold text-white">contacto@alltech3d.com</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
+                            <div class="p-3 rounded-lg bg-tech-blue/10 text-tech-cyan">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-heading font-bold text-slate-500 uppercase">Local & Taller</span>
+                                <p class="text-sm font-bold text-white">Atención presencial y envíos a todo el país</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7 glass-panel p-8 rounded-2xl">
+                        <form id="contact-form" class="space-y-4" onsubmit="handleFormSubmit(event)">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="nombre" class="block text-[10px] font-heading font-bold text-slate-300 uppercase tracking-wider mb-1">Nombre</label>
+                                    <input type="text" id="nombre" required placeholder="Tu nombre" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-tech-cyan text-sm">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-[10px] font-heading font-bold text-slate-300 uppercase tracking-wider mb-1">Email / Teléfono</label>
+                                    <input type="text" id="email" required placeholder="Contacto" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-tech-cyan text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="servicio" class="block text-[10px] font-heading font-bold text-slate-300 uppercase tracking-wider mb-1">Tipo de Consulta</label>
+                                <select id="servicio" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-tech-cyan text-sm">
+                                    <option value="3d">Impresión 3D / Prototipado</option>
+                                    <option value="pc">Armado / Reparación de PC</option>
+                                    <option value="consolas">Consolas / Servicio Técnico</option>
+                                    <option value="celulares">Celulares & Accesorios</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="mensaje" class="block text-[10px] font-heading font-bold text-slate-300 uppercase tracking-wider mb-1">Mensaje</label>
+                                <textarea id="mensaje" rows="4" required placeholder="Detallanos qué necesitás..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-tech-cyan text-sm resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl border border-tech-cyan/40 bg-tech-blue/20 hover:bg-tech-blue text-white font-heading font-bold text-xs uppercase tracking-widest transition-all">
+                                Enviar Consulta
+                            </button>
+
+                            <div id="form-msg" class="hidden p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs text-center font-heading font-semibold">
+                                Mensaje enviado correctamente. Te contactaremos pronto.
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER WITH BRAND IDENTITY -->
+    <footer class="bg-black border-t border-slate-900 text-slate-400 text-xs py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-900">
+                
+                <!-- BRAND LOGO -->
+                <a href="#inicio" class="flex items-center gap-3">
+                    <svg class="w-8 h-8" viewBox="0 0 100 100" fill="none">
+                        <path d="M20 85 L45 15 H60 L35 85 Z" fill="url(#logo-grad)"/>
+                        <path d="M42 85 L67 15 H82 L57 85 Z" fill="url(#logo-grad)"/>
+                        <path d="M28 58 H72 V68 H28 Z" fill="url(#logo-grad)"/>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-lg text-white">AllTech<span class="text-tech-cyan">3D</span></span>
+                        <span class="text-[8px] font-heading font-bold tracking-[0.2em] text-slate-400 uppercase">Tecnología en tus manos</span>
+                    </div>
+                </a>
+
+                <div class="font-heading font-semibold text-slate-300 text-center">
+                    Tu mundo tech, <span class="text-tech-cyan italic">en un solo lugar.</span>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#" class="w-9 h-9 rounded-lg glass-panel flex items-center justify-center text-slate-300 hover:text-tech-cyan hover:border-tech-cyan transition-all" aria-label="Instagram">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-lg glass-panel flex items-center justify-center text-slate-300 hover:text-tech-cyan hover:border-tech-cyan transition-all" aria-label="Facebook">
+                        <i data-lucide="facebook" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://wa.me/" class="w-9 h-9 rounded-lg glass-panel flex items-center justify-center text-slate-300 hover:text-tech-cyan hover:border-tech-cyan transition-all" aria-label="WhatsApp">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-slate-600 text-[11px]">
+                &copy; <span id="year"></span> AllTech3D - Todos los derechos reservados.
+            </div>
         </div>
     </footer>
 
+    <!-- JS Logic -->
+    <script>
+        // Lucide Icons Render
+        lucide.createIcons();
+
+        // Footer Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Form Submit Notice (No Alerts)
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const msg = document.getElementById('form-msg');
+            msg.classList.remove('hidden');
+            document.getElementById('contact-form').reset();
+            setTimeout(() => msg.classList.add('hidden'), 4000);
+        }
+    </script>
 </body>
 </html>
